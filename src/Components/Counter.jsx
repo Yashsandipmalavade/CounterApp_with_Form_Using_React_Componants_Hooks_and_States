@@ -1,0 +1,37 @@
+import React, { useState } from 'react'
+import "./Counter.css"
+const Counter = () => {
+  const [value, setcount]=useState(0)
+  console.log(value)
+  const Increment=()=>{
+    setcount(value+1)
+  }
+  const decrement=()=>{
+    setcount(value-1)
+  }
+
+  const reser=()=>{
+    setcount(0)
+  }
+
+  const Multiple=(values)=>{
+    setcount(value*values)
+  }
+  return (
+    <div className='counter'>
+      <h2>Counter App</h2>
+      <div className='parent'>
+        <h2 className='count'>{value}</h2>
+        <div className='button-cont'>
+            <button className='btn-inc' onClick={Increment}>Increment</button>
+            <button className='btn-dec'disabled={value==0} onClick={decrement}>Decrement</button>
+            {/* disabled={value==0} if value is 0 disable is true and onclick funt is get disable othervise it is false and event is working */}
+            <button className='btn-mul'onClick={()=>Multiple(4)}>Multiply by value</button>
+            <button className='btn-res' onClick={reser}>Reset</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Counter
