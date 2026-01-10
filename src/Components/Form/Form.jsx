@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import "./Form.css"
 const Form = () => {
 
-    const [userdata,setuserdata]=useState(JSON.parse(localStorage.getItem("userdata")))
+    const [userdata,setuserdata]=useState(JSON.parse(localStorage.getItem("userdata"))||{})
     const[formdata,setformdata]=useState({
         name:"",
         phnumber:"",
@@ -37,7 +37,7 @@ const Form = () => {
         <input className='number' type="number" name='phnumber' placeholder='Number'onChange={handlechange}/>
         <input className='but'  type="Submit" />
       </form>
-      <p>Name:{userdata.name}</p>
+      <p>Name:{userdata?.name}</p>
     </div>
   )
 }
